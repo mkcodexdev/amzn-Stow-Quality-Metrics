@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Over &amp; Short Tracker — CAI6</title>
 <meta name="description" content="Track discrepancies, manage overages & shortages, and export reports — all in your browser. Amazon CAI6 Operations tool.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff9900'/%3E%3Crect x='6' y='6' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='13' y='6' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='6' y='13' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3Crect x='13' y='13' width='5' height='5' rx='1' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
@@ -802,6 +803,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
   .chart-count {
     font-size: 0.82rem;
@@ -1159,9 +1161,10 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 .bc-toolbar-btn .material-icons-round { font-size: .95rem; }
 
 #section-bincollisions .chart-widget { background: var(--s1); border: 1px solid var(--brd); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
-[data-theme="light"] #section-bincollisions .chart-widget { background: var(--s1); }
+[data-theme="light"] #section-bincollisions .chart-widget { box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+[data-theme="light"] .bc-topbar-card { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
 #section-scanoos .chart-widget, #section-scanoos .chart-widget:hover { background: var(--s1); border: 1px solid var(--brd); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
-[data-theme="light"] #section-scanoos .chart-widget, [data-theme="light"] #section-scanoos .chart-widget:hover { background: var(--s1); }
+[data-theme="light"] #section-scanoos .chart-widget, [data-theme="light"] #section-scanoos .chart-widget:hover { box-shadow: 0 2px 14px rgba(0,0,0,.06); }
 
 .bc-gap-row { display: flex; align-items: center; gap: .9rem; padding: .55rem 0; }
 .bc-gap-label { width: 70px; flex-shrink: 0; font-size: .8rem; font-weight: 600; color: var(--txt); }
@@ -1178,12 +1181,114 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 .bc-tabcontent.active { display: block; }
 
 .bc-table-box { background: var(--s1); border: 1px solid var(--brd); border-radius: var(--r); padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 8px 32px rgba(0,0,0,.25); overflow-x: auto; }
+[data-theme="light"] .bc-table-box { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
 .bc-table-box h3 { font-size: .85rem; font-weight: 700; color: var(--txt); margin-bottom: .85rem; }
 .bc-table-box table { width: 100%; }
 .bc-table-box thead th { background: var(--s2); position: static; }
 
 .bc-badge-1 { color: #f43f5e; }
 .bc-badge-2 { color: #f59e0b; }
+
+/* ── Stow Filter Breakdown — clickable rows ── */
+.bc-filter-row { cursor: pointer; transition: background .15s, transform .1s; }
+.bc-filter-row:hover { background: rgba(var(--pri-rgb), .07) !important; }
+.bc-filter-row-active { background: rgba(var(--pri-rgb), .12) !important; border-left: 3px solid var(--pri); }
+.bc-filter-row-arrow { font-size: .95rem; color: var(--mut); transition: transform .2s, color .2s; vertical-align: middle; }
+.bc-filter-row-active .bc-filter-row-arrow { color: var(--pri); }
+.bc-filter-name-cell { display: flex; align-items: center; gap: .4rem; }
+
+/* ── Light mode overrides for Bin Collisions ── */
+[data-theme="light"] .bc-fop-inner {
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  background: #ffffff;
+}
+[data-theme="light"] .bc-filter-offenders-header {
+  background: rgba(var(--pri-rgb), .06);
+  border-bottom: 1px solid rgba(var(--pri-rgb), .15);
+}
+[data-theme="light"] .bc-filter-row-active { background: rgba(var(--pri-rgb), .06) !important; }
+[data-theme="light"] .bc-hl-box { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+[data-theme="light"] .bc-textarea { color: var(--txt); }
+[data-theme="light"] .bc-kpi-row .kpi { background: #ffffff; }
+[data-theme="light"] .chart-bar-container { background: #eaecf0; }
+[data-theme="light"] .bc-fop-bar-wrap { background: #eaecf0; }
+[data-theme="light"] .bc-donut-center .bc-dc-val { color: var(--txt); }
+[data-theme="light"] .bc-legend-item { color: var(--txt); }
+
+/* ── Per-filter Top 10 Offenders panel ── */
+.bc-filter-details-row > td { padding: 0 !important; border: none !important; }
+.bc-fop-inner {
+  background: var(--s1);
+  border: 1px solid var(--pri);
+  border-radius: var(--r);
+  margin: .5rem 1.25rem 1.25rem;
+  box-shadow: 0 0 24px rgba(var(--pri-rgb),.12), 0 8px 32px rgba(0,0,0,.3);
+  overflow: hidden;
+  animation: bcFOPIn .22s ease;
+}
+@keyframes bcFOPIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bc-filter-offenders-header {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .75rem 1.1rem;
+  background: rgba(var(--pri-rgb), .08);
+  border-bottom: 1px solid rgba(var(--pri-rgb), .2);
+  font-size: .85rem; font-weight: 700; color: var(--txt);
+}
+.bc-filter-offenders-header span:nth-child(2) { flex: 1; }
+.bc-fop-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--mut); padding: .2rem; border-radius: 4px;
+  display: flex; align-items: center; transition: color .15s;
+}
+.bc-fop-close:hover { color: var(--err); }
+.bc-filter-offenders-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.bc-fop-bars { display: flex; flex-direction: column; gap: 0.8rem; padding: 0.5rem 0; }
+.bc-fop-bar-row {
+  display: grid; grid-template-columns: 1.6rem 7rem 1fr 2.5rem;
+  align-items: center; gap: .8rem;
+  padding: .4rem .6rem; border-radius: 6px; cursor: pointer;
+  transition: background .15s;
+}
+.bc-fop-bar-row:hover { background: rgba(var(--pri-rgb),.08); }
+.bc-fop-rank { font-size: .75rem; font-weight: 800; color: var(--mut); text-align: center; }
+.bc-fop-name { font-size: .8rem; font-weight: 700; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-fop-bar-wrap { height: 16px; background: var(--s2); border-radius: 6px; overflow: hidden; }
+.bc-fop-bar-fill { height: 100%; border-radius: 6px; transition: width .4s ease; }
+.bc-fop-val { font-size: .82rem; font-weight: 800; color: var(--txt); text-align: right; }
+
+/* ── Exec Summary Top 10 — clickable bar rows ── */
+.bc-exec-offender-row {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: .25rem .4rem;
+  transition: background .15s, box-shadow .15s;
+}
+.bc-exec-offender-row:hover {
+  background: rgba(var(--pri-rgb), .08);
+  box-shadow: inset 3px 0 0 var(--pri);
+}
+.bc-exec-offender-label {
+  display: flex; align-items: center; gap: .35rem;
+}
+.bc-exec-rank {
+  font-size: .65rem; font-weight: 800;
+  color: var(--mut);
+  min-width: 1.1rem; text-align: center;
+}
+.bc-exec-offender-icon {
+  font-size: .75rem !important;
+  color: var(--mut);
+  opacity: 0;
+  transition: opacity .15s;
+  margin-left: auto;
+}
+.bc-exec-offender-row:hover .bc-exec-offender-icon { opacity: 1; color: var(--pri); }
+
 
 .bc-thresh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: .5rem; }
 @media (max-width: 700px) { .bc-thresh-grid { grid-template-columns: 1fr; } }
@@ -1649,15 +1754,15 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         <div class="bc-kpi-row" id="bcKpiRow"></div>
 
         <div class="bc-grid-2">
-          <div style="display:flex; flex-direction:column; gap:1.25rem;">
-            <div class="chart-widget">
-              <div class="chart-widget-title">Gap to Target</div>
-              <div id="bcGapChart"></div>
+          <div class="chart-widget">
+            <div class="chart-widget-title" style="display:flex;align-items:center;justify-content:space-between;">
+              <span>Top <span id="bcTopNLabel">10</span> Offenders</span>
+              <span style="display:flex;align-items:center;gap:4px;">
+                <button onclick="bcChangeTopN(-1)" class="icon-btn-sq" style="padding:2px 6px;font-size:1rem;line-height:1;" title="Show fewer">−</button>
+                <button onclick="bcChangeTopN(1)"  class="icon-btn-sq" style="padding:2px 6px;font-size:1rem;line-height:1;" title="Show more">+</button>
+              </span>
             </div>
-            <div class="chart-widget">
-              <div class="chart-widget-title">Top 5 Offenders</div>
-              <div id="bcOffendersChart"></div>
-            </div>
+            <div id="bcOffendersChart"></div>
           </div>
           <div class="chart-widget">
             <div class="chart-widget-title" id="bcDonutTitle">Stow Bin Collision by Filter</div>
@@ -1672,13 +1777,19 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         </div>
 
         <div class="bc-grid-2">
-          <div class="bc-hl-box highlights">
-            <h3><span class="material-icons-round" style="color:var(--ok);font-size:1.1rem;">check_circle</span> Key Successes</h3>
-            <ul id="bcHighlights"></ul>
+          <div class="chart-widget">
+            <div class="chart-widget-title" id="bcDonutTitleFloorExec">Stow Bin Collision by Floor</div>
+            <div class="bc-donut-wrap">
+              <div class="bc-donut-canvas-wrap">
+                <canvas id="bcDonutCanvasFloorExec"></canvas>
+                <div class="bc-donut-center"><div class="bc-dc-val" id="bcDonutValFloorExec">0</div><div class="bc-dc-lbl">Defects</div></div>
+              </div>
+              <div class="bc-legend" id="bcLegendFloorExec"></div>
+            </div>
           </div>
-          <div class="bc-hl-box lowlights">
-            <h3><span class="material-icons-round" style="color:var(--err);font-size:1.1rem;">warning</span> Key Issues</h3>
-            <ul id="bcLowlights"></ul>
+          <div class="chart-widget">
+            <div class="chart-widget-title">Defects by GL Product Group</div>
+            <div id="bcGlChartExec"></div>
           </div>
         </div>
 
@@ -1696,6 +1807,23 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
               <button onclick="bcGenerateInsights('ca')" class="icon-btn-sq" title="Auto-Generate" style="margin:0; padding:4px; height:auto; width:auto;"><span class="material-icons-round" style="font-size:16px;">auto_awesome</span></button>
             </h3>
             <textarea id="bcCorrectiveActions" class="bc-textarea" placeholder="Enter corrective actions manually..." oninput="bcSaveState()" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="bc-grid-2">
+          <div class="bc-hl-box highlights">
+            <h3 style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="display:flex; align-items:center;"><span class="material-icons-round" style="color:var(--ok);font-size:1.1rem;margin-right:0.3rem;">check_circle</span> Key Successes</span>
+              <button onclick="bcGenerateInsights('hl')" class="icon-btn-sq" title="Auto-Generate" style="margin:0; padding:4px; height:auto; width:auto;"><span class="material-icons-round" style="font-size:16px;">auto_awesome</span></button>
+            </h3>
+            <textarea id="bcHighlights" class="bc-textarea" placeholder="Enter key successes manually..." oninput="bcSaveState()" spellcheck="false"></textarea>
+          </div>
+          <div class="bc-hl-box lowlights">
+            <h3 style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="display:flex; align-items:center;"><span class="material-icons-round" style="color:var(--err);font-size:1.1rem;margin-right:0.3rem;">warning</span> Key Issues</span>
+              <button onclick="bcGenerateInsights('ll')" class="icon-btn-sq" title="Auto-Generate" style="margin:0; padding:4px; height:auto; width:auto;"><span class="material-icons-round" style="font-size:16px;">auto_awesome</span></button>
+            </h3>
+            <textarea id="bcLowlights" class="bc-textarea" placeholder="Enter key issues manually..." oninput="bcSaveState()" spellcheck="false"></textarea>
           </div>
         </div>
       </div>
@@ -1728,6 +1856,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
           </div>
         </div>
         <div class="bc-table-box" id="bcFilterTable"></div>
+
       </div>
 
       <!-- TOP OFFENDERS TAB -->
@@ -4087,10 +4216,14 @@ let bcFileName = '';
 let bcUploadTime = null;
 let bcAutoRC = '';
 let bcAutoCA = '';
+let bcAutoHL = '';
+let bcAutoLL = '';
 let bcChart = null;
 let bcChartDD = null;
 let bcChartFloor = null;
+let bcChartFloorExec = null;
 let bcChartTenure = null;
+let bcTopN = 10;
 
 function bcSwitchTab(tab) {
   document.querySelectorAll('.bc-tabcontent').forEach(el => el.classList.remove('active'));
@@ -4161,32 +4294,13 @@ function bcDrawDonut(canvasId, valEl, legendEl, keys, map, total, prevChart, col
           tooltip: { callbacks: { label: c => c.label + ': ' + c.parsed + ' (' + bcPct(c.parsed, total) + '%)' } }
         }
       },
-      plugins: [{
-        id: 'centerTextPlugin',
-        beforeDraw: function(chart) {
-          const width = chart.width;
-          const height = chart.height;
-          const ctx = chart.ctx;
-          ctx.restore();
-          const val = bcFmt(total);
-          const lbl = "Defects";
-          ctx.textBaseline = "middle";
-          ctx.font = "800 22px Inter";
-          ctx.fillStyle = "#f0f4ff";
-          const textX = Math.round((width - ctx.measureText(val).width) / 2);
-          const textY = height / 2 - 6;
-          ctx.fillText(val, textX, textY);
-          ctx.font = "600 11px Inter";
-          ctx.fillStyle = "#94a3b8";
-          const lblX = Math.round((width - ctx.measureText(lbl).width) / 2);
-          ctx.fillText(lbl, lblX, height / 2 + 12);
-          ctx.save();
-        }
-      }]
     });
   }
-  // Hide HTML text so it doesn't overlap the canvas drawing
-  if (valEl && $(valEl)) $(valEl).parentElement.style.opacity = '0';
+  
+  if (valEl && $(valEl)) {
+    $(valEl).innerHTML = bcFmt(total);
+    $(valEl).parentElement.style.opacity = '1';
+  }
   if (legendEl) {
     $(legendEl).innerHTML = keys.map((k, i) => `
       <div class="bc-legend-item">
@@ -4282,7 +4396,119 @@ function bcShowUserDetails(username) {
   `;
   $('bcUserModal').style.display = 'flex';
 }
+function bcChangeTopN(delta) {
+  bcTopN = Math.max(1, Math.min(30, bcTopN + delta));
+  bcRender();
+}
 function bcCloseUserDetails() { $('bcUserModal').style.display = 'none'; }
+
+/* ---- Per-filter Top 10 Offenders panel ---- */
+let _bcActiveFilterRow = null;
+let _bcActiveFilterName = null;
+let bcFilterTopN = 5;
+
+function bcBuildFilterPanel(filterName, rowIdx) {
+  const contentTd = $('bcfcontent-' + rowIdx);
+  if (!contentTd) return;
+
+  // Build per-filter user map
+  const userMap = {};
+  bcRawData.forEach(r => {
+    const fn = r.most_restrictive_filter_name || r.filter_name || r.restrictive_filter_name || 'Unknown';
+    if (fn === filterName) {
+      const u = r.user_id || r.login || 'Unknown';
+      userMap[u] = (userMap[u] || 0) + 1;
+    }
+  });
+
+  const sortedUsers = Object.entries(userMap).sort((a, b) => b[1] - a[1]).slice(0, bcFilterTopN);
+  const totalForFilter = Object.values(userMap).reduce((s, v) => s + v, 0);
+
+  // Mini table
+  const stowVol = parseInt($('bcStowVol').value) || 0;
+  let tbl = '<table><thead><tr><th>#</th><th>Associate</th><th>Defects</th><th>% of Filter</th><th>DPMO</th></tr></thead><tbody>';
+  sortedUsers.forEach(([u, v], i) => {
+    const uDpmo = stowVol > 0 ? Math.round((v / stowVol) * 1000000) : 0;
+    tbl += `<tr style="cursor:pointer;" onclick="bcShowUserDetails('${u.replace(/'/g,"\\'")}')">
+      <td>${i + 1}</td>
+      <td><span style="color:var(--pri);font-weight:700;">${esc(u)}</span></td>
+      <td>${v}</td>
+      <td>${bcPct(v, totalForFilter)}%</td>
+      <td>${bcFmt(uDpmo)}</td>
+    </tr>`;
+  });
+  tbl += '</tbody></table>';
+
+  contentTd.innerHTML = `
+    <div class="bc-fop-inner">
+      <div class="bc-filter-offenders-header">
+        <span class="material-icons-round" style="color:var(--pri);font-size:1.1rem;">person_search</span>
+        <span>Top <span id="bcFilterTopNLabel">${bcFilterTopN}</span> Offenders — ${filterName} (${totalForFilter} defects)</span>
+        <span style="display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:.5rem;">
+          <button onclick="bcChangeFilterTopN(-1)" class="icon-btn-sq" style="padding:2px 6px;font-size:1rem;line-height:1;" title="Show fewer">−</button>
+          <button onclick="bcChangeFilterTopN(1)"  class="icon-btn-sq" style="padding:2px 6px;font-size:1rem;line-height:1;" title="Show more">+</button>
+        </span>
+        <button class="bc-fop-close" onclick="bcToggleFilterOffendersClose(${rowIdx})" title="Close"><span class="material-icons-round" style="font-size:1rem;">close</span></button>
+      </div>
+      <div class="bc-filter-offenders-body">
+        ${tbl}
+      </div>
+    </div>
+  `;
+}
+
+function bcShowFilterOffenders(filterName, rowIdx) {
+  const detailsRow = $('bcfdetails-' + rowIdx);
+  const tr = $('bcfrow-' + rowIdx);
+  const arrow = $('bcfarrow-' + rowIdx);
+
+  if (detailsRow.style.display !== 'none' && _bcActiveFilterRow === rowIdx) {
+    // Same row — close it
+    detailsRow.style.display = 'none';
+    tr.classList.remove('bc-filter-row-active');
+    if (arrow) arrow.textContent = 'chevron_right';
+    _bcActiveFilterRow = null;
+    _bcActiveFilterName = null;
+    return;
+  }
+
+  _bcActiveFilterRow = rowIdx;
+  _bcActiveFilterName = filterName;
+  tr.classList.add('bc-filter-row-active');
+  if (arrow) arrow.textContent = 'expand_more';
+
+  bcBuildFilterPanel(filterName, rowIdx);
+  detailsRow.style.display = 'table-row';
+}
+
+function bcChangeFilterTopN(delta) {
+  bcFilterTopN = Math.max(1, Math.min(30, bcFilterTopN + delta));
+  if (_bcActiveFilterRow !== null && _bcActiveFilterName) {
+    bcBuildFilterPanel(_bcActiveFilterName, _bcActiveFilterRow);
+  }
+}
+
+function bcToggleFilterOffendersClose(rowIdx) {
+  $('bcfdetails-' + rowIdx).style.display = 'none';
+  $('bcfrow-' + rowIdx).classList.remove('bc-filter-row-active');
+  const arrow = $('bcfarrow-' + rowIdx);
+  if (arrow) arrow.textContent = 'chevron_right';
+  _bcActiveFilterRow = null;
+  _bcActiveFilterName = null;
+}
+
+function bcCloseFilterOffenders() {
+  document.querySelectorAll('.bc-filter-details-row').forEach(r => r.style.display = 'none');
+  document.querySelectorAll('.bc-filter-row').forEach(r => {
+    r.classList.remove('bc-filter-row-active');
+    const arrow = r.querySelector('.bc-filter-row-arrow');
+    if (arrow) arrow.textContent = 'chevron_right';
+  });
+  _bcActiveFilterRow = null;
+  _bcActiveFilterName = null;
+}
+
+
 
 function bcReset() {
   bcRawData = []; bcFileName = ''; bcUploadTime = null;
@@ -4301,6 +4527,7 @@ function bcReset() {
   if (bcChart) { bcChart.destroy(); bcChart = null; }
   if (bcChartDD) { bcChartDD.destroy(); bcChartDD = null; }
   if (bcChartFloor) { bcChartFloor.destroy(); bcChartFloor = null; }
+  if (bcChartFloorExec) { bcChartFloorExec.destroy(); bcChartFloorExec = null; }
   if (bcChartTenure) { bcChartTenure.destroy(); bcChartTenure = null; }
   bcSwitchTab('exec');
   toast('Bin Collisions data cleared', '');
@@ -4316,12 +4543,16 @@ function bcSaveState() {
     localStorage.setItem('bc_uploadTime', bcUploadTime || '');
     localStorage.setItem('bc_rc', $('bcRootCauses').value || '');
     localStorage.setItem('bc_ca', $('bcCorrectiveActions').value || '');
+    localStorage.setItem('bc_hl', $('bcHighlights').value || '');
+    localStorage.setItem('bc_ll', $('bcLowlights').value || '');
   } catch (e) { console.warn('Bin Collisions auto-save failed', e); }
 }
 
 function bcGenerateInsights(type) {
   if (type === 'rc') $('bcRootCauses').value = bcAutoRC;
   else if (type === 'ca') $('bcCorrectiveActions').value = bcAutoCA;
+  else if (type === 'hl') $('bcHighlights').value = bcAutoHL;
+  else if (type === 'll') $('bcLowlights').value = bcAutoLL;
   bcSaveState();
 }
 
@@ -4334,6 +4565,8 @@ function bcLoadState() {
     const ut = localStorage.getItem('bc_uploadTime');
     const rc = localStorage.getItem('bc_rc');
     const ca = localStorage.getItem('bc_ca');
+    const hl = localStorage.getItem('bc_hl');
+    const ll = localStorage.getItem('bc_ll');
     if (r) {
       bcRawData = JSON.parse(r);
       if (bcRawData.length) {
@@ -4347,6 +4580,8 @@ function bcLoadState() {
         $('bcThreshold').value = th || 10000;
         $('bcRootCauses').value = rc || '';
         $('bcCorrectiveActions').value = ca || '';
+        $('bcHighlights').value = hl || '';
+        $('bcLowlights').value = ll || '';
         bcRender();
       }
     }
@@ -4393,22 +4628,7 @@ function bcRender() {
   const topFloor = floorKeys[0] || '-';
   const uniqueUsers = Object.keys(userMap).length;
 
-  /* --- GAP TO TARGET WIDGET --- */
-  const gapMax = Math.max(dpmo, threshold, 1);
-  const actualW = Math.round((dpmo / gapMax) * 100);
-  const targetW = Math.round((threshold / gapMax) * 100);
-  $('bcGapChart').innerHTML = `
-    <div class="bc-gap-row">
-      <div class="bc-gap-label">Actual</div>
-      <div class="bc-gap-bar-container"><div class="bc-gap-bar" style="width:${actualW}%; background:${isFav ? 'var(--ok)' : 'var(--err)'};"></div></div>
-      <div class="bc-gap-val">${bcFmt(dpmo)}</div>
-    </div>
-    <div class="bc-gap-row">
-      <div class="bc-gap-label">Target</div>
-      <div class="bc-gap-bar-container"><div class="bc-gap-bar" style="width:${targetW}%; background:var(--pri);"></div></div>
-      <div class="bc-gap-val">${bcFmt(threshold)}</div>
-    </div>
-  `;
+
 
   /* --- KPI ROW --- */
   const kpis = [
@@ -4431,17 +4651,24 @@ function bcRender() {
     </div>
   `).join('');
 
-  /* --- TOP 5 OFFENDERS BAR CHART --- */
-  const top5 = userKeys.slice(0, 5);
+  /* --- TOP N OFFENDERS BAR CHART --- */
+  $('bcTopNLabel').textContent = bcTopN;
+  const top5 = userKeys.slice(0, bcTopN);
   const maxVal = top5.length ? userMap[top5[0]] : 1;
-  $('bcOffendersChart').innerHTML = top5.length ? top5.map(u => {
+  $('bcOffendersChart').innerHTML = top5.length ? top5.map((u, idx) => {
     const v = userMap[u];
     const w = Math.round((v / maxVal) * 100);
+    const barColor = BC_COLORS[0];
+    const safeU = u.replace(/'/g, "\\'");
     return `
-      <div class="chart-row">
-        <div class="chart-label">${esc(u)}</div>
-        <div class="chart-bar-container"><div class="chart-bar" style="width:${w}%; background:${BC_COLORS[0]};"></div></div>
-        <div class="chart-stats"><span class="chart-count">${v}</span> <span style="font-size:0.75rem;color:var(--mut);margin-left:0.3rem;">(${bcPct(v, total)}%)</span></div>
+      <div class="chart-row bc-exec-offender-row" onclick="bcShowUserDetails('${safeU}')" title="Click to view ${esc(u)}'s details">
+        <div class="chart-label bc-exec-offender-label">
+          <span class="bc-exec-rank">${idx + 1}</span>
+          ${esc(u)}
+          <span class="material-icons-round bc-exec-offender-icon">open_in_new</span>
+        </div>
+        <div class="chart-bar-container"><div class="chart-bar" style="width:${w}%; background:${barColor};"></div></div>
+        <div class="chart-stats"><span class="chart-count">${v}</span><span class="chart-pct">(${bcPct(v, total)}%)</span></div>
       </div>
     `;
   }).join('') : '<div style="font-size:.78rem;color:var(--mut);text-align:center;padding:1rem;">No offender data available</div>';
@@ -4475,6 +4702,12 @@ function bcRender() {
     </div>
   `).join('');
 
+  /* --- EXEC SUMMARY: FLOOR DONUT & GL BAR --- */
+  bcChartFloorExec = bcDrawDonut('bcDonutCanvasFloorExec', 'bcDonutValFloorExec', 'bcLegendFloorExec', floorKeys, floorMap, total, bcChartFloorExec);
+  $('bcDonutTitleFloorExec').textContent = 'Stow Bin Collision by Floor (' + bcFmt(total) + ' Defects)';
+  const glTop10Exec = glKeys.slice(0, 10);
+  bcDrawBar('bcGlChartExec', glTop10Exec.map(bcGlLabel), glTop10Exec.map(g => glMap[g]));
+
   /* --- HIGHLIGHTS / LOWLIGHTS --- */
   const hl = [], ll = [];
   if (isFav) hl.push(`Stow Bin Collision DPMO at ${bcFmt(dpmo)} — ${Math.abs(gapPct).toFixed(1)}% favorable vs ${bcFmt(threshold)} target`);
@@ -4482,8 +4715,8 @@ function bcRender() {
   if (filterKeys.length) ll.push(`Top filter: ${filterKeys[0]} with ${filterMap[filterKeys[0]]} defects (${bcPct(filterMap[filterKeys[0]], total)}%)`);
   if (floorKeys.length) ll.push(`${floorKeys[0]} floor leads with ${floorMap[floorKeys[0]]} defects (${bcPct(floorMap[floorKeys[0]], total)}%)`);
   if (userKeys.length >= 5) {
-    const top5sum = userKeys.slice(0, 5).reduce((s, u) => s + userMap[u], 0);
-    ll.push(`Top 5 offenders account for ${top5sum} defects (${bcPct(top5sum, total)}%)`);
+    const top5sum = userKeys.slice(0, bcTopN).reduce((s, u) => s + userMap[u], 0);
+    ll.push(`Top ${bcTopN} offenders account for ${top5sum} defects (${bcPct(top5sum, total)}%)`);
   }
   if (glKeys.length) hl.push(`Top GL: ${bcGlLabel(glKeys[0])} with ${glMap[glKeys[0]]} defects (${bcPct(glMap[glKeys[0]], total)}%)`);
   const tenuredCount = tenureMap['91-180d (Tenured)'] || 0;
@@ -4491,8 +4724,13 @@ function bcRender() {
   const seniorCount = tenureMap['365+d (Senior)'] || 0;
   if (seniorCount > 0 && seniorCount < total * 0.1) hl.push(`Senior associates (365+d) only ${seniorCount} defects (${bcPct(seniorCount, total)}%) — strong process adherence`);
 
-  $('bcHighlights').innerHTML = (hl.length ? hl : ['No key successes to report']).map(t => `<li>${esc(t)}</li>`).join('');
-  $('bcLowlights').innerHTML = (ll.length ? ll : ['No key issues to report']).map(t => `<li>${esc(t)}</li>`).join('');
+  let bcAutoHLText = (hl.length ? hl : ['No key successes to report']).map(t => '• ' + t).join('\n');
+  let bcAutoLLText = (ll.length ? ll : ['No key issues to report']).map(t => '• ' + t).join('\n');
+  bcAutoHL = bcAutoHLText;
+  bcAutoLL = bcAutoLLText;
+  // Only auto-fill if user hasn't typed anything
+  if (!$('bcHighlights').value) $('bcHighlights').value = bcAutoHLText;
+  if (!$('bcLowlights').value) $('bcLowlights').value = bcAutoLLText;
 
   bcAutoRC = '';
   if (filterKeys[0]) bcAutoRC += `• RC1: ${esc(filterKeys[0])} accounts for ${bcPct(filterMap[filterKeys[0]], total)}% of defects (${filterMap[filterKeys[0]]} defects)\n`;
@@ -4518,18 +4756,22 @@ function bcRender() {
   /* ============ DEEP DIVE TAB ============ */
   bcChartDD = bcDrawDonut('bcDonutCanvasDD', 'bcDonutValDD', 'bcLegendDD', filterKeys, filterMap, total, bcChartDD);
   $('bcDonutTitleDD').textContent = 'Stow Bin Collision by Filter (' + bcFmt(total) + ' Defects)';
-  const ddTop10 = userKeys.slice(0, 10);
+  const ddTop10 = userKeys.slice(0, bcTopN);
   bcDrawBar('bcOffendersChartDD', ddTop10, ddTop10.map(u => userMap[u]), BC_COLORS[0]);
-  let filterTableHTML = '<h3>Stow Filter Breakdown</h3><table><thead><tr><th>#</th><th>Filter Name</th><th>Defects</th><th>%</th><th>DPMO</th></tr></thead><tbody>';
+  let filterTableHTML = '<h3>Stow Filter Breakdown</h3><table><thead><tr><th>#</th><th>Filter Name</th><th>Defects</th><th>%</th><th>DPMO</th><th></th></tr></thead><tbody>';
   filterKeys.forEach((fk, i) => {
     const fDpmo = stowVol > 0 ? Math.round((filterMap[fk] / stowVol) * 1000000) : 0;
-    filterTableHTML += `<tr><td>${i + 1}</td><td>${esc(fk)}</td><td>${filterMap[fk]}</td><td>${bcPct(filterMap[fk], total)}%</td><td>${bcFmt(fDpmo)}</td></tr>`;
+    const safeKey = esc(fk).replace(/'/g, "\\'");
+    filterTableHTML += `<tr class="bc-filter-row" id="bcfrow-${i}" onclick="bcShowFilterOffenders('${safeKey}', ${i})" title="Click to see Top 5 offenders for this filter"><td>${i + 1}</td><td><span class="bc-filter-name-cell"><span class="material-icons-round" style="font-size:.85rem;color:var(--pri);opacity:.7;">filter_alt</span>${esc(fk)}</span></td><td>${filterMap[fk]}</td><td>${bcPct(filterMap[fk], total)}%</td><td>${bcFmt(fDpmo)}</td><td><span class="material-icons-round bc-filter-row-arrow" id="bcfarrow-${i}">chevron_right</span></td></tr>`;
+    filterTableHTML += `<tr class="bc-filter-details-row" id="bcfdetails-${i}" style="display:none;"><td colspan="6" id="bcfcontent-${i}" style="padding:0;"></td></tr>`;
   });
   filterTableHTML += '</tbody></table>';
   $('bcFilterTable').innerHTML = filterTableHTML;
+  // Close panel when new data is rendered
+  bcCloseFilterOffenders();
 
   /* ============ TOP OFFENDERS TAB ============ */
-  const offTop10 = userKeys.slice(0, 10);
+  const offTop10 = userKeys.slice(0, bcTopN);
   bcDrawBar('bcOffendersChartAll', offTop10, offTop10.map(u => userMap[u]), '#e94560');
   let offTableHTML = '<h3>Top Offenders — All Associates</h3><table><thead><tr><th>#</th><th>Associate</th><th>Defects</th><th>%</th><th>DPMO</th><th>Status</th></tr></thead><tbody>';
   userKeys.forEach((uk, i) => {
