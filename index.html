@@ -1372,6 +1372,127 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 .bc-modal-list li:last-child { border-bottom: none; }
 .bc-modal-list .val { font-weight: 700; color: var(--txt); }
 @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* ══ DESIGN REFINEMENTS ══ */
+
+/* 1-3. KPI row: only Shortage / Overage carry colour; the rest are neutral */
+#kpiRow { padding: .65rem 2rem; }
+#kpiRow .kpi { padding: .6rem .85rem; }
+
+.kpi.c-neutral  { background:#0d1117; border:1px solid rgba(255,255,255,.1); border-top:3px solid rgba(255,255,255,.3); }
+.kpi.c-neutral .kpi-icon { background: rgba(255,255,255,.07); color: var(--mut); }
+.kpi.c-neutral .kpi-val  { color: var(--txt); text-shadow: none; }
+.kpi.c-neutral:hover { border-color: rgba(255,255,255,.3); }
+
+.kpi.c-shortage { background:#0d1117; border:1px solid rgba(0,184,245,.18); border-top:3px solid var(--shortage); }
+.kpi.c-shortage .kpi-icon { background: rgba(0,184,245,.14); color: var(--shortage); }
+.kpi.c-shortage .kpi-val  { color: var(--shortage); text-shadow: 0 0 22px rgba(0,184,245,.3); }
+.kpi.c-shortage:hover { border-color: rgba(0,184,245,.6); }
+
+.kpi.c-overage  { background:#0d1117; border:1px solid rgba(240,92,38,.2); border-top:3px solid var(--overage); }
+.kpi.c-overage .kpi-icon { background: rgba(240,92,38,.14); color: var(--overage); }
+.kpi.c-overage .kpi-val  { color: #ff7a47; text-shadow: 0 0 22px rgba(240,92,38,.3); }
+.kpi.c-overage:hover { border-color: rgba(240,92,38,.6); }
+
+
+[data-theme="light"] .kpi.c-neutral  { background:#fff; border:1px solid rgba(0,0,0,.1); border-top:3px solid rgba(15,23,42,.35); }
+[data-theme="light"] .kpi.c-neutral .kpi-icon { background: rgba(15,23,42,.06); color: var(--mut); }
+[data-theme="light"] .kpi.c-neutral .kpi-val  { color: var(--txt); }
+[data-theme="light"] .kpi.c-shortage { background:#fff; border:1px solid rgba(3,105,161,.3); border-top:3px solid #0369a1; }
+[data-theme="light"] .kpi.c-shortage .kpi-icon { background: rgba(3,105,161,.1); color:#0369a1; }
+[data-theme="light"] .kpi.c-shortage .kpi-val  { color:#0369a1; text-shadow:none; }
+[data-theme="light"] .kpi.c-overage  { background:#fff; border:1px solid rgba(194,65,12,.3); border-top:3px solid #c2410c; }
+[data-theme="light"] .kpi.c-overage .kpi-icon { background: rgba(194,65,12,.1); color:#c2410c; }
+[data-theme="light"] .kpi.c-overage .kpi-val  { color:#c2410c; text-shadow:none; }
+
+/* 4. Filter bar: unified chips, dropdown matches, Summary Report reads as an action */
+select.chip {
+  -webkit-appearance: none; appearance: none;
+  background-color: var(--s2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .5rem center; background-size: 14px;
+  padding-right: 1.8rem; color: var(--mut); font-weight: 400; font-size: .75rem;
+  font-family: 'Inter', sans-serif; outline: none; cursor: pointer;
+}
+select.chip.on { color: var(--pri); }
+select.chip option { background: var(--s1); color: var(--txt); }
+.chip-bar { align-items: center; }
+.ctrl-divider { width: 1px; height: 22px; background: var(--brd); margin: 0 .3rem; flex-shrink: 0; }
+.chip.summary-btn {
+  margin-left: 0; gap: 6px; font-weight: 600;
+  background: transparent; color: var(--pri);
+  border: 1px solid rgba(var(--pri-rgb), .55);
+}
+.chip.summary-btn:hover { background: rgba(var(--pri-rgb), .1); border-color: var(--pri); }
+.chip.summary-btn.on { background: var(--pri); color: #0b0f17; border-color: var(--pri); box-shadow: none; }
+
+/* 5. Topbar icon buttons: larger, higher contrast, visible focus */
+.tb-left .icon-btn-sq, .tb-right .icon-btn-sq {
+  width: 38px; height: 38px;
+  color: var(--txt);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--brd);
+}
+.tb-left .icon-btn-sq .material-icons-round,
+.tb-right .icon-btn-sq .material-icons-round { font-size: 1.2rem; }
+.tb-left .icon-btn-sq:hover, .tb-right .icon-btn-sq:hover {
+  background: rgba(255,153,0,.12); border-color: rgba(255,153,0,.45); color: var(--pri);
+}
+[data-theme="light"] .tb-left .icon-btn-sq, [data-theme="light"] .tb-right .icon-btn-sq {
+  background: rgba(0,0,0,.03); border-color: rgba(0,0,0,.12);
+}
+[data-theme="light"] .tb-left .icon-btn-sq:hover, [data-theme="light"] .tb-right .icon-btn-sq:hover {
+  background: rgba(230,138,0,.1); border-color: rgba(230,138,0,.45);
+}
+.icon-btn-sq:focus-visible, .icon-btn:focus-visible, .theme-toggle:focus-visible {
+  outline: 2px solid var(--pri); outline-offset: 2px;
+}
+
+/* 6. Progress track readable even at 0% */
+.tb-progress-label { color: var(--txt); opacity: .7; }
+.tb-progress-wrap {
+  height: 8px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+}
+[data-theme="light"] .tb-progress-wrap { background: rgba(0,0,0,.09); border-color: rgba(0,0,0,.16); box-shadow: none; }
+
+/* 7. Topbar: no orange accent line, a single neutral separator */
+.topbar::after { display: none; }
+.topbar, [data-theme="light"] .topbar { border-bottom: 1px solid var(--brd); }
+
+/* 8. KPI palette: one distinct colour per card, no repeats */
+.kpi.c-total { background:#0d1117; border:1px solid rgba(167,139,250,.2); border-top:3px solid #a78bfa; }
+.kpi.c-total .kpi-icon { background: rgba(167,139,250,.15); color: #a78bfa; }
+.kpi.c-total .kpi-val  { color: #c4b5fd; text-shadow: 0 0 22px rgba(167,139,250,.3); }
+.kpi.c-total:hover { border-color: rgba(167,139,250,.6); }
+[data-theme="light"] .kpi.c-total { background:#fff; border:1px solid rgba(124,58,237,.3); border-top:3px solid #7c3aed; }
+[data-theme="light"] .kpi.c-total .kpi-icon { background: rgba(124,58,237,.1); color:#7c3aed; }
+[data-theme="light"] .kpi.c-total .kpi-val  { color:#6d28d9; text-shadow:none; }
+
+.kpi.c-qty { background:#0d1117; border:1px solid rgba(245,158,11,.2); border-top:3px solid #f59e0b; }
+.kpi.c-qty .kpi-icon { background: rgba(245,158,11,.15); color: #f59e0b; }
+.kpi.c-qty .kpi-val  { color: #ffc42e; text-shadow: 0 0 22px rgba(245,158,11,.3); }
+.kpi.c-qty:hover { border-color: rgba(245,158,11,.6); }
+[data-theme="light"] .kpi.c-qty { background:#fff; border:1px solid rgba(217,119,6,.3); border-top:3px solid #d97706; }
+[data-theme="light"] .kpi.c-qty .kpi-icon { background: rgba(217,119,6,.1); color:#d97706; }
+[data-theme="light"] .kpi.c-qty .kpi-val  { color:#c2660a; text-shadow:none; }
+
+.kpi.c-done { background:#0d1117; border:1px solid rgba(16,217,160,.2); border-top:3px solid #10d9a0; }
+.kpi.c-done .kpi-icon { background: rgba(16,217,160,.15); color: #10d9a0; }
+.kpi.c-done .kpi-val  { color: #0dffb0; text-shadow: 0 0 22px rgba(16,217,160,.3); }
+.kpi.c-done:hover { border-color: rgba(16,217,160,.6); }
+[data-theme="light"] .kpi.c-done { background:#fff; border:1px solid rgba(5,150,105,.3); border-top:3px solid #059669; }
+[data-theme="light"] .kpi.c-done .kpi-icon { background: rgba(5,150,105,.1); color:#059669; }
+[data-theme="light"] .kpi.c-done .kpi-val  { color:#047857; text-shadow:none; }
+
+/* 9. Original hover/active effect: lift + brighter border in the card's own colour, no outer ring */
+.kpi.c-total.active    { border-color: rgba(167,139,250,.85); }
+.kpi.c-shortage.active { border-color: rgba(0,184,245,.85); }
+.kpi.c-overage.active  { border-color: rgba(240,92,38,.85); }
+.kpi.c-qty.active      { border-color: rgba(245,158,11,.85); }
+.kpi.c-done.active     { border-color: rgba(16,217,160,.85); }
 </style>
 <div class="bc-modal-overlay" id="bcUserModal" onclick="if(event.target===this) bcCloseUserDetails()">
   <div class="bc-modal">
@@ -1487,7 +1608,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 <div id="dashboard" style="display:none;">
   <div class="topbar">
     <div class="tb-left">
-      <button class="icon-btn-sq" id="btnMenu" onclick="toggleSidebar()" title="Menu">
+      <button class="icon-btn-sq" id="btnMenu" onclick="toggleSidebar()" title="Menu" aria-label="Open menu">
         <span class="material-icons-round">menu</span>
       </button>
       <div class="tb-logo"><span class="material-icons-round" id="tbLogoIcon">inventory_2</span></div>
@@ -1549,7 +1670,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 
     <div class="tb-right">
       <!-- Theme -->
-      <button class="theme-toggle" id="themeToggleBtn" title="Toggle light/dark mode" onclick="toggleTheme()">
+      <button class="theme-toggle" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle light or dark mode" onclick="toggleTheme()">
         <span class="material-icons-round" id="themeIcon">light_mode</span>
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </button>
@@ -1558,10 +1679,10 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 
       <div id="tbOSActions" style="display:contents;">
       <!-- Undo / Redo -->
-      <button class="icon-btn-sq" id="btnUndo" onclick="undo()" title="Undo (Ctrl+Z)">
+      <button class="icon-btn-sq" id="btnUndo" onclick="undo()" title="Undo (Ctrl+Z)" aria-label="Undo">
         <span class="material-icons-round">undo</span>
       </button>
-      <button class="icon-btn-sq" id="btnRedo" onclick="redo()" title="Redo (Ctrl+Y)">
+      <button class="icon-btn-sq" id="btnRedo" onclick="redo()" title="Redo (Ctrl+Y)" aria-label="Redo">
         <span class="material-icons-round">redo</span>
       </button>
 
@@ -1610,7 +1731,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
 
   <div id="section-overshort" class="app-section">
   <div class="kpi-row" id="kpiRow">
-    <div class="kpi c-green" data-filter="all" onclick="setFilter('all')">
+    <div class="kpi c-total" data-filter="all" onclick="setFilter('all')">
       <div class="kpi-icon"><span class="material-icons-round">list_alt</span></div>
       <div class="kpi-text">
         <div class="kpi-label">Total Rows</div>
@@ -1618,7 +1739,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         <div class="kpi-sub">Total records</div>
       </div>
     </div>
-    <div class="kpi c-blue" data-filter="shortage" onclick="setFilter('shortage')">
+    <div class="kpi c-shortage" data-filter="shortage" onclick="setFilter('shortage')">
       <div class="kpi-icon"><span class="material-icons-round">trending_down</span></div>
       <div class="kpi-text">
         <div class="kpi-label">Shortages</div>
@@ -1626,7 +1747,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         <div class="kpi-sub">Shortage qty</div>
       </div>
     </div>
-    <div class="kpi c-red" data-filter="overage" onclick="setFilter('overage')">
+    <div class="kpi c-overage" data-filter="overage" onclick="setFilter('overage')">
       <div class="kpi-icon"><span class="material-icons-round">trending_up</span></div>
       <div class="kpi-text">
         <div class="kpi-label">Overages</div>
@@ -1634,7 +1755,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         <div class="kpi-sub">Overage qty</div>
       </div>
     </div>
-    <div class="kpi c-orange">
+    <div class="kpi c-qty" onclick="setFilter('all')" title="Show all records" style="cursor:pointer;">
       <div class="kpi-icon"><span class="material-icons-round">inventory</span></div>
       <div class="kpi-text">
         <div class="kpi-label">Total Discrepancy Qty</div>
@@ -1642,7 +1763,7 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
         <div class="kpi-sub">Sum of absolute qty</div>
       </div>
     </div>
-    <div class="kpi c-blue" data-filter="empty" onclick="setFilter('empty')">
+    <div class="kpi c-done" data-filter="empty" onclick="setFilter('empty')">
       <div class="kpi-icon"><span class="material-icons-round">task_alt</span></div>
       <div class="kpi-text">
         <div class="kpi-label">Completion</div>
@@ -1660,13 +1781,14 @@ input[type="checkbox"]:checked::before { transform: scale(1); }
     <div class="chip-bar" id="chipBar">
       <span class="chip on" id="chip-all" onclick="setFilter('all')">All Records</span>
       <span class="chip" id="chip-empty" onclick="setFilter('empty')">Incomplete <span id="incompleteQty" class="chip-badge"></span></span>
-      <select class="chip" id="floorFilter" onchange="if(this.value!=='none') setFilter(this.value); else setFilter('all');" style="background:var(--s2); outline:none; border:1px solid var(--glass-border); cursor:pointer; color:var(--txt); font-weight:600;">
+      <select class="chip" id="floorFilter" onchange="if(this.value!=='none') setFilter(this.value); else setFilter('all');" aria-label="Filter by floor">
         <option value="none">Floors...</option>
         <option value="p-1" id="opt-p1">P-1</option>
         <option value="p-2" id="opt-p2">P-2</option>
         <option value="p-3" id="opt-p3">P-3</option>
         <option value="p-4" id="opt-p4">P-4</option>
       </select>
+      <span class="ctrl-divider" aria-hidden="true"></span>
       <span class="chip summary-btn" id="chip-summary" onclick="setFilter('summary')" title="View Summary Report">
         <span class="material-icons-round" style="font-size:16px;">insert_chart_outlined</span> Summary Report
       </span>
